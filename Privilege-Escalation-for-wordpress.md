@@ -16,6 +16,8 @@ G) Method here we can use is
     ?>
 
 Now you will login as user who has started http process on target machine in our example its "daemon" as user
+
+
 <img width="711" height="275" alt="image" src="https://github.com/user-attachments/assets/c5a712bc-aeb8-433a-b86a-fc37986eeafc" />
 
 H) look out for setuid files using find command - find / -perm -u=s -type f 2>/dev/null
