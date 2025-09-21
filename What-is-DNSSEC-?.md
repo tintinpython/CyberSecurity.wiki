@@ -125,4 +125,187 @@ Checkpoint | What to Validate
 <!--EndFragment --></BODY></HTML>
 
 
+---------------------------------------------------------
 
+Here you go, Nitin—a modular **DNSSEC validation mind-map** tailored for your audit toolkit or cyber lab documentation. This layout is designed for clarity, extensibility, and team onboarding.
+
+---
+
+## 🧠 DNSSEC Validation Mind-Map
+
+```
+DNSSEC Validation
+│
+├── DNS Query Initiated
+│   └── Request A/AAAA + DNSSEC-enabled flags
+│
+├── RRSIG Record Retrieved
+│   ├── Contains digital signature of DNS record
+│   └── Validated using zone's DNSKEY
+│
+├── DNSKEY Record Retrieved
+│   ├── Public key used to verify RRSIG
+│   └── Must match DS record in parent zone
+│
+├── DS Record in Parent Zone
+│   ├── Delegation Signer links child to parent
+│   └── Validates authenticity of DNSKEY
+│
+├── Chain of Trust
+│   ├── Root → TLD (.com) → Domain (example.com)
+│   └── Each zone signs the next
+│
+├── Validation Checks
+│   ├── RRSIG integrity
+│   ├── DNSKEY ↔ DS match
+│   ├── Signature expiration
+│   ├── Algorithm strength
+│   └── Full trust chain intact
+│
+└── Audit Output
+    ├── dig +dnssec example.com
+    ├── Check AD flag (Authenticated Data)
+    ├── Log missing or mismatched records
+    └── Visualize with dnsviz.net or custom dashboard
+```
+
+---
+
+## 🛠️ Modular Audit Script Snippet
+
+```bash
+#!/bin/bash
+domain="example.com"
+echo "🔍 Checking DNSSEC for $domain"
+dig +dnssec $domain A | grep -E 'RRSIG|DNSKEY|AD'
+```
+
+You can extend this with:
+- `dnsviz` CLI integration
+- JSON output for dashboards
+- Alerting on broken trust chains
+
+---
+
+
+------------------------------------------------------
+
+
+<HTML><HEAD></HEAD><BODY><!--StartFragment --><p>Awesome, Nitin! Here's a modular, visual-style <strong>DNSSEC cheat sheet</strong> designed for audit dashboards, onboarding docs, or cyber lab training. It uses icons, color cues, and layered sections to make DNSSEC approachable and actionable.</p>
+<hr />
+<h2>🧠 DNSSEC Cheat Sheet for Auditors &amp; Engineers</h2>
+<h3>🔍 DNSSEC Record Types</h3>
+
+🔧 Record | 📘 Purpose
+-- | --
+DNSKEY | Public key used to verify signatures
+RRSIG | Signature for DNS records
+DS | Delegation signer linking child to parent zone
+NSEC/NSEC3 | Proof of non-existence (prevents spoofed records)
+
+
+<hr />
+<h3>🛠️ Audit Command Snippets</h3>
+<pre><code class="language-bash"># Basic DNSSEC query
+dig +dnssec example.com A
+
+# Check DNSKEY and RRSIG
+dig example.com DNSKEY
+dig example.com RRSIG
+
+# Validate delegation
+dig com DS
+</code></pre>
+<hr />
+<h3>🧭 Visual Tools</h3>
+<ul>
+<li><a href="https://dnsviz.net">🔗 dnsviz.net</a> — Trust chain visualizer</li>
+<li><a href="https://zonemaster.net">🔍 zonemaster.net</a> — DNS health checker</li>
+<li><a href="https://dnssec-analyzer.verisignlabs.com">📊 DNSSEC Analyzer</a> — Signature validation</li>
+</ul>
+<hr />
+<h3>🎯 Lab Ideas</h3>
+<ul>
+<li>Simulate broken DS record and observe resolver behavior</li>
+<li>Compare DNSSEC-enabled vs. non-DNSSEC domains</li>
+<li>Log and visualize trust chain traversal with timestamps</li>
+</ul>
+<hr />
+<p>Want to build a dashboard widget that auto-checks DNSSEC status for a domain list or visualize this as a mind-map with icons and color-coded trust paths? I can scaffold that next.</p>
+<!--EndFragment --></BODY></HTML>Awesome, Nitin! Here's a modular, visual-style **DNSSEC cheat sheet** designed for audit dashboards, onboarding docs, or cyber lab training. It uses icons, color cues, and layered sections to make DNSSEC approachable and actionable.
+
+---
+
+## 🧠 DNSSEC Cheat Sheet for Auditors & Engineers
+
+### 🔍 DNSSEC Record Types
+
+| 🔧 Record | 📘 Purpose |
+|----------|------------|
+| `DNSKEY` | Public key used to verify signatures |
+| `RRSIG`  | Signature for DNS records |
+| `DS`     | Delegation signer linking child to parent zone |
+| `NSEC/NSEC3` | Proof of non-existence (prevents spoofed records) |
+
+---
+
+### 🔐 Chain of Trust Flow
+
+```
+Root Zone (.) ──▶ TLD (.com) ──▶ Domain (example.com)
+     │              │                 │
+     ▼              ▼                 ▼
+  DNSKEY         DS Record         RRSIG + DNSKEY
+```
+
+- ✅ Each zone signs the next
+- ❌ If any link breaks, validation fails
+
+---
+
+### 🧪 Validation Checklist
+
+| ✅ Checkpoint | 🔍 What to Look For |
+|--------------|---------------------|
+| RRSIG Valid  | Signature matches record |
+| DNSKEY Match | DNSKEY ↔ DS record |
+| DS Present   | Exists in parent zone |
+| AD Flag      | `dig +dnssec` returns `AD` (Authenticated Data) |
+| Expiry       | RRSIG not expired |
+| Algorithm    | Uses secure hash/signature (e.g., RSA/SHA-256) |
+
+---
+
+### 🛠️ Audit Command Snippets
+
+```bash
+# Basic DNSSEC query
+dig +dnssec example.com A
+
+# Check DNSKEY and RRSIG
+dig example.com DNSKEY
+dig example.com RRSIG
+
+# Validate delegation
+dig com DS
+```
+
+---
+
+### 🧭 Visual Tools
+
+- [[🔗 dnsviz.net](https://dnsviz.net/)](https://dnsviz.net) — Trust chain visualizer
+- [[🔍 zonemaster.net](https://zonemaster.net/)](https://zonemaster.net) — DNS health checker
+- [[📊 DNSSEC Analyzer](https://dnssec-analyzer.verisignlabs.com/)](https://dnssec-analyzer.verisignlabs.com) — Signature validation
+
+---
+
+### 🎯 Lab Ideas
+
+- Simulate broken DS record and observe resolver behavior
+- Compare DNSSEC-enabled vs. non-DNSSEC domains
+- Log and visualize trust chain traversal with timestamps
+
+---
+
+Want to build a dashboard widget that auto-checks DNSSEC status for a domain list or visualize this as a mind-map with icons and color-coded trust paths? I can scaffold that next.
